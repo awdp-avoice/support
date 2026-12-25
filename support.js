@@ -30,7 +30,7 @@
     ses.set("sup.pkce", JSON.stringify({ verifier, state, silent, back: location.hash || "#/" }));
     const hint = last.get();
     location.assign(`${AUTH}/authorize?${new URLSearchParams({ client_id: CFG.client, response_type: "code", redirect_uri: CFG.redirect, response_mode: "query", scope: CFG.scope, code_challenge: challenge, code_challenge_method: "S256", state,
-      ...(silent ? { prompt: "none", login_hint: hint } : hint && !pick ? { login_hint: hint } : { prompt: "select_account" }) })}`);
+      ...(silent ? { prompt: "none", ...(hint ? { login_hint: hint } : {}) } : hint && !pick ? { login_hint: hint } : { prompt: "select_account" }) })}`);
     return new Promise(() => {});
   }
   async function tokenCall(params) {
@@ -162,10 +162,15 @@
   addEventListener("hashchange", route);
 
   (async () => {
-    const back = await handleRedirect();
-    if (!back && !json(ses.get("sup.tok")) && last.get() && !ses.get("sup.tried")) { ses.set("sup.tried", "1"); await login({ silent: true }); }
+    const back = await handleRedirect(); const open = fetch("/public.json").then((r) => r.json()).catch(() => null);
+    if (!back && !json(ses.get("sup.tok")) && !ses.get("sup.tried")) {
+      // Known on this device: asked at once. Not known: only when an article is wanted that needs it, as from 「说明」 on the
+      // workbench; Microsoft then answers for the one account that is signed in, if there is just one.
+      const slug = location.hash.replace(/^#\/?/, ""); const locked = /^[a-z0-9-]+$/.test(slug) && !(await open)?.articles.some((a) => a.slug === slug);
+      if (last.get() || locked) { ses.set("sup.tried", "1"); await login({ silent: true }); }
+    }
     ses.set("sup.tried", "1");
-    const [pub] = await Promise.all([fetch("/public.json").then((r) => r.json()).catch(() => null), loadAll()]);
+    const [pub] = await Promise.all([open, loadAll()]);
     if (!FULL && pub) DATA = pub;
     route();
   })();
