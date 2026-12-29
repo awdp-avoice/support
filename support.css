@@ -57,6 +57,9 @@ figure { margin: 14px 0 20px; } .pic { display: block; max-width: 100%; padding:
 .zoom { border: 0; padding: 0; margin: auto; max-width: 96vw; max-height: 94vh; background: #fff; border-radius: 12px; overflow: auto; } .zoom::backdrop { background: rgb(38 24 14 / .62); } .zoom img { display: block; width: min(calc(var(--w) * 1.25), 94vw); height: auto; cursor: zoom-out; } .zoom .btn { position: fixed; right: 18px; top: 14px; }
 .meta { margin-top: 36px; padding-top: 14px; border-top: 1px solid var(--rule); font-size: 14px; color: var(--muted); }
 
+/* 没看懂 */
+.unclear { margin-top: 18px; } .unclear label { display: block; font-weight: 700; margin-bottom: 6px; } .unclear textarea { display: block; width: 100%; box-sizing: border-box; font: inherit; line-height: 1.6; padding: 10px 12px; border: 1px solid var(--rule); border-radius: 10px; background: #fff; color: inherit; resize: vertical; } .unclear .after { font-size: 14px; margin: 6px 0 10px; } .unclear .acts { display: flex; align-items: center; gap: 8px; }
+
 /* Who does what, in order. An empty dot and a dashed line: only sometimes. */
 .text .flow { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); list-style: none; padding: 7px 0 0; margin: 12px 0 14px; }
 .text .flow li { position: relative; margin: 0; padding: 18px 12px 0 0; border-top: 2px solid var(--ink); }
@@ -76,7 +79,7 @@ figure { margin: 14px 0 20px; } .pic { display: block; max-width: 100%; padding:
   .more { margin: 0 20px 28px; flex-direction: column; align-items: flex-start; } .foot { padding: 16px 20px; flex-direction: column; } .found, .wide { padding: 24px 20px; }
   .art { display: flex; flex-direction: column; } .body { padding: 24px 20px 28px; } .body h1 { font-size: 26px; } .left { order: 2; border-right: 0; border-top: 1px solid var(--rule); padding: 18px 10px; } .left a { padding: 8px 10px; }
   .text .flow { grid-auto-flow: row; padding: 0; margin: 8px 0 14px; } .text .flow li, .text .flow li:last-child { border-top: 0; border-left: 2px solid var(--ink); margin-left: 6px; padding: 0 0 14px 18px; } .text .flow li::before { top: 6px; left: -7px; } .text .flow li.opt { border-left-style: dashed; } .text .flow li:last-child { border-left-color: transparent; padding-bottom: 0; }
-  table, tbody, tr, td { display: block; } thead { display: none; } tr { border-bottom: 1px solid var(--rule); padding: 10px 0; } td { border: 0; padding: 2px 0; } td:not(:first-child)::before { content: attr(data-h) "："; color: var(--muted); }
-  .zoom img { width: max(100%, calc(var(--w) * .9)); } figcaption::after { content: "（点图放大）"; }
+  table, tbody, tr, td { display: block; } thead { display: none; } tr { border-bottom: 1px solid var(--rule); padding: 10px 0; } td { border: 0; padding: 2px 0; } td:not(:first-child)::before { content: attr(data-h) "："; color: var(--muted); } :lang(en) td:not(:first-child)::before { content: attr(data-h) ": "; }
+  .zoom img { width: max(100%, calc(var(--w) * .9)); } figcaption::after { content: "（点图放大）"; } :lang(en) figcaption::after { content: " (tap to enlarge)"; }
   .map section { grid-template-columns: 1fr; gap: 6px; } .text .map h3 { margin: 0; } .text .map ul { grid-template-columns: 1fr; }
 }
